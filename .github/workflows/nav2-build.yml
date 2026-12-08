@@ -44,6 +44,9 @@ jobs:
         with:
           context: navigation2
           push: ${{ github.ref_type == 'tag' || github.ref_name == 'main' }}
+          # Tags build on the release pinned in the Dockerfile, everything else on the latest core main image
+          build-args: |
+            ${{ github.ref_type != 'tag' && 'SPACE_ROS_IMAGE=osrf/space-ros:main' || '' }}
           tags: |
             ${{ env.GHCR_IMAGE_NAME }}:${{ env.IMAGE_TAG }}-${{ matrix.arch }}
 
